@@ -1,0 +1,56 @@
+# ============================================================
+# Dukaan — one command to run everything:
+#   docker compose up --build
+#
+#   db       → PostgreSQL, schema + demo data load automatically
+#   backend  → REST API + storage (images) on http://localhost:3001
+#   frontend → Next.js UI on http://localhost:3000 (proxies /api + /storage)
+# ============================================================
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dukaan
+      POSTGRES_PASSWORD: dukaan
+      POSTGRES_DB: dukaan
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # 01-schema.sql and 02-seed.sql run automatically on first start
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dukaan"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    # exposed so you can also call the API directly (Postman, mobile app, ...)
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgres://dukaan:dukaan@db:5432/dukaan
+      STORAGE_DIR: /app/storage
+    volumes:
+      # product images and uploads live outside the app images
+      - ./storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # the frontend proxies /api/* and /storage/* to the backend service
+      BACKEND_URL: http://backend:3001
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

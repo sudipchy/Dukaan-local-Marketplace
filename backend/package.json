@@ -1,0 +1,17 @@
+{
+  "name": "dukaan-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dukaan REST API — products, orders, auth, admin. Talks to PostgreSQL and serves the storage/ folder.",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.1",
+    "pg": "^8.16.0"
+  }
+}

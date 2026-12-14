@@ -1,0 +1,178 @@
+
+> dukaan-frontend@1.0.0 dev
+> next dev -p 3000
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.4.4:3000
+- Environments: .env.local
+✓ Ready in 249ms
+✓ Running next.config.mjs took 21ms
+
+⨯ error: empty password returned by client
+    at async q (src/lib/db.js:9:18)
+    at async HomePage (src/app/page.jsx:10:59)
+   7 | // Tiny helper: run one query, always get the rows back.
+   8 | export async function q(sql, params = []) {
+>  9 |   const result = await pool.query(sql, params);
+     |                  ^
+  10 |   return result.rows;
+  11 | }
+  12 | {
+  length: 96,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '772',
+  routine: 'recv_password_packet',
+  digest: '2663741737'
+}
+ GET / 500 in 338ms (next.js: 114ms, application-code: 225ms)
+ GET /api/env-debug 200 in 50ms (next.js: 36ms, application-code: 14ms)
+⨯ error: empty password returned by client
+    at async q (src/lib/db.js:9:18)
+    at async HomePage (src/app/page.jsx:10:59)
+   7 | // Tiny helper: run one query, always get the rows back.
+   8 | export async function q(sql, params = []) {
+>  9 |   const result = await pool.query(sql, params);
+     |                  ^
+  10 |   return result.rows;
+  11 | }
+  12 | {
+  length: 96,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '772',
+  routine: 'recv_password_packet',
+  digest: '2663741737'
+}
+ GET / 500 in 67ms (next.js: 0.8ms, application-code: 66ms)
+⨯ error: empty password returned by client
+    at async q (src/lib/db.js:9:18)
+    at async HomePage (src/app/page.jsx:10:59)
+   7 | // Tiny helper: run one query, always get the rows back.
+   8 | export async function q(sql, params = []) {
+>  9 |   const result = await pool.query(sql, params);
+     |                  ^
+  10 |   return result.rows;
+  11 | }
+  12 | {
+  length: 96,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '772',
+  routine: 'recv_password_packet',
+  digest: '1343806664'
+}
+⨯ error: empty password returned by client
+    at async q (src/lib/db.js:9:18)
+    at async HomePage (src/app/page.jsx:10:59)
+   7 | // Tiny helper: run one query, always get the rows back.
+   8 | export async function q(sql, params = []) {
+>  9 |   const result = await pool.query(sql, params);
+     |                  ^
+  10 |   return result.rows;
+  11 | }
+  12 | {
+  length: 96,
+  severity: 'FATAL',
+  code: '28P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'auth.c',
+  line: '772',
+  routine: 'recv_password_packet',
+  digest: '2663741737'
+}
+ GET /?view=admin&tab=dashboard 500 in 143ms (next.js: 2ms, application-code: 141ms)
+ GET / 500 in 142ms (next.js: 1.9ms, application-code: 141ms)
+⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-latin.woff2 from "preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_original-stack-frames from "preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-mono-latin.woff2 from "preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['preview-chat-e6a13e9f-c94a-4998-b838-d6211169da95.space-z.ai'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[browser] Uncaught error: empty password returned by client
+    at q (src/lib/db.js:9:18)
+    at Promise.all (<anonymous>:1:20)
+    at HomePage (src/app/page.jsx:10:59)
+   7 | // Tiny helper: run one query, always get the rows back.
+   8 | export async function q(sql, params = []) {
+>  9 |   const result = await pool.query(sql, params);
+     |                  ^
+  10 |   return result.rows;
+  11 | }
+  12 |
+[browser] Uncaught TypeError: Failed to execute 'measure' on 'Performance': '​HomePage' cannot have a negative time stamp.
+[?25h

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# local postgres data (only used when running without Docker)
+pgdata/
+data/
+
+# misc
+.DS_Store
+*.log
